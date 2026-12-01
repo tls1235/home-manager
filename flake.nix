@@ -41,16 +41,15 @@
             ];
           };
           extraSpecialArgs = { inherit inputs hostname username; };
-          modules =
-            (lib.optional (builtins.pathExists (./users + "/${username}")) (./users + "/${username}"))
-            ++ (lib.optional (builtins.pathExists (./hosts + "/${hostname}")) (./hosts + "/${hostname}"))
-            ++ lib.optional (builtins.pathExists (./users + "/${username}@${hostname}")) (
-              ./users + "/${username}@${hostname}"
-            )
-            ++ [
-              ./modules
-              plasma-manager.homeModules.plasma-manager
-            ];
+          modules = [
+            ./modules
+            plasma-manager.homeModules.plasma-manager
+          ]
+          ++ (lib.optional (builtins.pathExists (./hosts + "/${hostname}")) (./hosts + "/${hostname}"))
+          ++ (lib.optional (builtins.pathExists (./users + "/${username}")) (./users + "/${username}"))
+          ++ lib.optional (builtins.pathExists (./users + "/${username}@${hostname}")) (
+            ./users + "/${username}@${hostname}"
+          );
         };
     in
     {
