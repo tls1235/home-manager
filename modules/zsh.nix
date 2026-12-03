@@ -101,6 +101,26 @@
         source "''${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-''${(%):-%n}.zsh"
       fi
 
+      # dotnet CLI completion (dynamic, provided by `dotnet complete`)
+      _dotnet_complete() {
+        local -a completions
+        completions=("''${(@f)$(dotnet complete "''${words[*]}" 2>/dev/null)}")
+        compadd -a completions
+      }
+      compdef _dotnet_complete dotnet
+
+      # direnv loads the devenv environment after startup, so add its completions
+      # to fpath at prompt time and re-run compinit once when it appears.
+      _devenv_fpath() {
+        local dir="$DEVENV_PROFILE/share/zsh/site-functions"
+        if [[ -n "$DEVENV_PROFILE" && -d "$dir" && ''${fpath[(Ie)$dir]} -eq 0 ]]; then
+          fpath=("$dir" $fpath)
+          compinit
+        fi
+      }
+      autoload -Uz add-zsh-hook
+      add-zsh-hook precmd _devenv_fpath
+
       if [ -e "$HOME/.nix-profile/etc/profile.d/hm-session-vars.sh" ]; then
         . "$HOME/.nix-profile/etc/profile.d/hm-session-vars.sh"
       fi
