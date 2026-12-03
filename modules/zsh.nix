@@ -149,10 +149,11 @@
         'r:|[._-]=* r:|=*' \
         'l:|=* r:|=*'
       mn() {
-      tmp=$(mktemp)
-      manix "$@" > "$tmp"
-      nvim "$tmp"
-      rm "$tmp"}
+        tmp=$(mktemp)
+        manix "$@" > "$tmp"
+        nvim "$tmp"
+        rm "$tmp"
+      }
 
       Jtest() {
        TEMPFILENAME="''${1%.java}"
