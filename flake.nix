@@ -12,6 +12,9 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    multiverse = {
+      url = "github:fzakaria/nixpkgs-multiverse";
+    };
     nixgl.url = "github:nix-community/nixGL";
   };
 
@@ -19,6 +22,7 @@
     {
       nixgl,
       nixpkgs,
+      multiverse,
       home-manager,
       plasma-manager,
       self,

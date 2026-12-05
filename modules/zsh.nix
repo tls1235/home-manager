@@ -167,6 +167,7 @@
         done
        rm ./*.class
       }
+      eval "$(devenv hook zsh -- --no-reload)"
       source ~/.functions.sh
     '';
     envExtra = ''
