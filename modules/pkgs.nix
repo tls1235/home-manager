@@ -2,7 +2,7 @@
 {
   home.packages = with pkgs; [
     statix
-    nixd
+    nixd-patched
     nixfmt
     zsh-forgit
     manix
