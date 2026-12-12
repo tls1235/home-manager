@@ -12,12 +12,17 @@ in
     wallpaper = lib.mkOption {
       type = lib.types.str;
       default = "${../files/.default-kitty-background.png}";
-      description = "path to kitty wallpaper";
+      description = "path to kitty wallpaper image";
     };
     enable = lib.mkOption {
       type = lib.types.bool;
       default = false;
       description = "whether to enable";
+    };
+    font_name = lib.mkOption {
+      type = lib.types.str;
+      default = "JetBrainsMono Nerd Font";
+      description = "the name of the terminal font (doesnt include the font installation)";
     };
     height = lib.mkOption {
       type = lib.types.int;
@@ -29,10 +34,15 @@ in
       default = 11.0;
       description = "the size of the text of the terminal";
     };
+    aspect_ratio = lib.mkOption {
+      type = lib.types.float;
+      default = 0.5625;
+      description = "aspect ratio of height/width";
+    };
     background_brightness = lib.mkOption {
       type = lib.types.int;
       default = 3;
-      description = "how bright you want the wallpaper to be";
+      description = "pretty self explanitory aint it?";
     };
   };
 
@@ -52,7 +62,7 @@ in
         background_image_layout = "scaled";
         background_tint = 1 - cfg.background_brightness / 100.0;
         remember_window_size = false;
-        initial_window_width = builtins.floor (cfg.height / 0.5625 + 0.5);
+        initial_window_width = builtins.floor (cfg.height / cfg.aspect_ratio + 0.5);
         initial_window_height = cfg.height;
         sync_to_monitor = false;
         repaint_delay = 8;
