@@ -161,7 +161,7 @@
        i=1
         for f in "''${@:2}"; do
           echo "run: $i | inputs: ($f)"
-          echo "$f" | java "$TEMPFILENAME"
+          echo "$f" | java $(echo "$TEMPFILENAME" | sed 's/\//\./g') 
           ((i++))
           echo
         done
