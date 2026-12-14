@@ -165,7 +165,7 @@
           ((i++))
           echo
         done
-       rm ./*.class
+       rm $(find . -iname "*java*" | sed 's/\.java/\.class/g')
       }
       eval "$(devenv hook zsh -- --no-reload)"
       source ~/.functions.sh
